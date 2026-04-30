@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: unmatched-babbage-fac686d29b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-761079-coll-4a857d62b45f4addac1ed45251f716cf/ # e.g. /infallible-naveen-... unmatched-babbage-fac686d29b/
+  scaleTargetRef:
+    name: unmatched-babbage-fac686d29b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: unmatched-babbage-fac686d29b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
